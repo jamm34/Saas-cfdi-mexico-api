@@ -90,13 +90,42 @@ def generate_cfdi_sello(
     return sello
 
 
+class SATXSLTResolver(etree.Resolver):
+    def __init__(self, xslt_dir: Path):
+        super().__init__()
+        self.xslt_dir = xslt_dir.resolve()
+
+    def resolve(self, url, pubid, context):
+        prefix = "http://www.sat.gob.mx/sitio_internet/cfd/"
+
+        if not url.startswith(prefix):
+            return None
+
+        relative_path = url[len(prefix):]
+        local_path = (self.xslt_dir / relative_path).resolve()
+
+        if not local_path.is_relative_to(self.xslt_dir):
+            raise ValueError("Ruta XSLT fuera del directorio permitido")
+
+        if not local_path.is_file():
+            raise FileNotFoundError(
+                f"Dependencia XSLT no encontrada: {relative_path}"
+            )
+
+        return self.resolve_filename(str(local_path), context)
+
 def generate_cadena_original(
     root: etree._Element,
     xslt_path: Path
 ) -> str:
 
     # Cargar el archivo XSLT
-    xslt_document = etree.parse(str(xslt_path))
+    parser = etree.XMLParser(no_network=True)
+    parser.resolvers.add(
+        SATXSLTResolver(xslt_path.parent / "xslt")
+    )
+
+    xslt_document = etree.parse(str(xslt_path), parser)
 
     # Compilar la transformación
     transform = etree.XSLT(xslt_document)
