@@ -1,0 +1,31 @@
+*.pyc
+
+**/test_output/
+backend/test_outputs/
+
+backend/app/fiscal/mexico/certificates/
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Credenciales y certificados
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Certificados de prueba
+backend/app/fiscal/mexico/certificates/test/
+
+# Archivos locales
+.vscode/
