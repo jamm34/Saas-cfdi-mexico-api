@@ -1,7 +1,7 @@
 # API REST SaaS de Facturación Electrónica para México
 
 **Proyecto académico de maestría**  
-**Autor:** José Abraham Molina Reyes  
+**Autores:** José Abraham Molina Reyes, Gerardo Jose Sol, José Francisco Fontánez
 **Tecnología principal:** Python 3.12, FastAPI y PostgreSQL  
 **Estándar fiscal:** CFDI 4.0 (México)
 
